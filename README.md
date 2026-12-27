@@ -286,6 +286,16 @@ meter stops computing anything it can measure.
 > you lose is Claude Code's own token count and cost, which are reconstructed
 > from the transcript rather than measured. In a terminal session the status
 > line does run and the meter moves to S1.
+>
+> **The mod closes that gap.** This repository is also a Claude Code plugin whose
+> single hook (`hooks/register.ts`) runs before every Stop hook and feeds
+> `sensor.py` the figures the engine has anyway: window, tokens, cost and the
+> subscription limits. An IDE session then reaches S1, and line 2 needs neither
+> Keychain nor token. Install it next to the hooks, from your checkout:
+> `claude plugin marketplace add "$PWD"` and
+> `claude plugin install context-meter@claude-context-meter`, then restart open
+> sessions. `uninstall.sh` does not remove it; use
+> `claude plugin uninstall context-meter@claude-context-meter`.
 
 **S4 — facts, not a table.** Without a sensor, two facts combine:
 `GET /v1/models/{id}` returns `max_input_tokens` for the transcript's model id,

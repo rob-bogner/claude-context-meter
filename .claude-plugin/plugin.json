@@ -1,0 +1,5 @@
+{
+  "name": "context-meter",
+  "version": "0.1.0",
+  "description": "Feeds claude-context-meter's sensor before every Stop hook, so the block also has window, percentage and usage bars where no status line is drawn (VS Code, JetBrains)"
+}
